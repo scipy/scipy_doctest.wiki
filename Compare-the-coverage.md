@@ -102,6 +102,8 @@ if __name__ == "__main__":
     print("".join(sorted(out_lines)))
 ```
 
+***
+
 ## the doctest way
 
 - The scipy PR: https://github.com/scipy/scipy/pull/16391 adds a `dev.py doctest` command:
