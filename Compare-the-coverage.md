@@ -6,7 +6,6 @@ We have tree ways of checking running the doctests on SciPy:
 We want to make sure that the "new" ways have at least the same coverage as the `refguide-check` way. Here's how.
 
 
-
 ***
 
 ## The pytest plugin way
@@ -56,10 +55,48 @@ if __name__ == "__main__":
 
 ## The refguide-check way
 
-https://github.com/scipy/scipy/pull/16391 patches the `refguide-check` utility so that running
+- Use https://github.com/scipy/scipy/pull/16391 which patches the `refguide-check` utility so that running
 
 ```
 $ python dev.py refguide-check
 ```
 
 drops a file `refguide_check.log` in the SciPy root folder.
+
+- Run the log through
+
+```
+"""
+strip module names from the refguide-check.log
+to simplify comparing to the doctest_.log from doctest-based runs
+"""
+
+PACKAGE = "scipy."
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) != 2:
+        print("Usage: modify_log.py LOGFILE")
+
+    fname = sys.argv[1]
+    with open(fname, 'r') as inf:
+        in_lines = inf.readlines()
+
+    out_lines = []
+    for j in range(len(in_lines)-1):
+        line = in_lines[j]
+        next_line = in_lines[j+1]
+
+        if line.startswith("="):
+            continue
+
+        if next_line.startswith("="):
+            # this is a package name, add and reset
+            out_lines.append(line)
+            PACKAGE=line.strip()
+            continue
+
+        out_lines.append(f"{PACKAGE}.{line}")
+
+    print("".join(sorted(out_lines)))
+```
