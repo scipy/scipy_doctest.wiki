@@ -150,3 +150,5 @@ The net result --- with scipy main branch at [cd9d20bb30d78e1f56d8f1e9a33088c1a8
 
 - refguide-check still goes through `scipy.misc` --- irrelevant, may be ignored
 - the plugin misses `scipy.fftpack.convolve` --- not a show stopper, is tracked in https://github.com/ev-br/scpdt/issues/106
+
+Here's the sorted coverage listing from the plugin: https://github.com/ev-br/scpdt/wiki/plugin-SciPy-doctest-coverage
