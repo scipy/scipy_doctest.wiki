@@ -3,8 +3,9 @@ We have tree ways of checking running the doctests on SciPy:
 2. The doctest way: via the doctesting layer
 3. The pytest-plugin way: via the pytest plugin layer.
 
-We want to make sure that the "new" ways have at least the same coverage as the `refguide-check` way. Here's how.
+We want to make sure that the "new" ways have at least the same coverage as the `refguide-check` way. So we dump the logs of all three ways, lightly postprocess to make the diffs clearer, and actually diff them.
 
+The TL;DR is that the results are compatible. Below are gory details, to simplify rerunning similar checks if needs be.
 
 ***
 
@@ -100,3 +101,52 @@ if __name__ == "__main__":
 
     print("".join(sorted(out_lines)))
 ```
+
+## the doctest way
+
+- The scipy PR: https://github.com/scipy/scipy/pull/16391 adds a `dev.py doctest` command:
+
+```
+$ python dev.py doctest
+```
+
+drops the `doctest.log` file in the SciPy root folder. Run it through
+
+```
+"""
+strip module names from the doctest.log
+to simplify comparing to the doctest_.log from doctest-based runs
+"""
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) != 2:
+        print("Usage: modify_log.py LOGFILE")
+
+    fname = sys.argv[1]
+    with open(fname, 'r') as inf:
+        in_lines = inf.readlines()
+
+    out_lines = []
+    for j, line in enumerate(in_lines):
+        line_ = line.strip()
+
+        if line_.startswith("="):
+            continue
+
+        if j < len(in_lines) -1 and in_lines[j+1].startswith("="):
+            continue
+
+        out_lines.append(line_)
+
+    print("\n".join(sorted(out_lines)))
+```
+
+
+***
+
+The point of the postprocessing
+
+The net result --- with scipy main branch at [cd9d20bb30d78e1f56d8f1e9a33088c1a860446a](https://github.com/scipy/scipy/commit/cd9d20bb30d78e1f56d8f1e9a33088c1a860446a) and scpdt main at https://github.com/ev-br/scpdt/commit/9ce08b0581bf5a9e0e14e1eb1d3fc5d3271055ab --- is that the results are the same, modulo the following differences:
+
+- refguide-check still goes through `scipy.misc` --- irrelevant, may be ignored
+- the plugin misses `scipy.fftpack.convolve` --- not a show stopper, is tracked in https://github.com/ev-br/scpdt/issues/106
