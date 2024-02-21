@@ -146,8 +146,6 @@ if __name__ == "__main__":
 
 ***
 
-The point of the postprocessing
-
 The net result --- with scipy main branch at [cd9d20bb30d78e1f56d8f1e9a33088c1a860446a](https://github.com/scipy/scipy/commit/cd9d20bb30d78e1f56d8f1e9a33088c1a860446a) and scpdt main at https://github.com/ev-br/scpdt/commit/9ce08b0581bf5a9e0e14e1eb1d3fc5d3271055ab --- is that the results are the same, modulo the following differences:
 
 - refguide-check still goes through `scipy.misc` --- irrelevant, may be ignored
