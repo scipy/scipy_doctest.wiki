@@ -1,3 +1,5 @@
+cross-ref https://github.com/ev-br/scpdt/wiki/Compare-the-coverage
+
 ```
 scipy
 scipy.LowLevelCallable
